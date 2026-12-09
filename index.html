@@ -9,13 +9,13 @@
   <meta property="og:description" content="I build AI agents that hold up in production: agent design, tool orchestration, evaluation, and releases through QA, UAT and prod.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vishnuvardhankosuru.github.io/portfolio/">
-  <meta name="theme-color" content="#4127e4">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
-  <script type="module" src="js/main.js"></script>
+  <link rel="stylesheet" href="css/site.css?v=3">
+  <script type="module" src="js/main.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,12 +36,14 @@
 
     <!-- ───────────── Hero ───────────── -->
     <section class="hero" id="top">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="hero__labels" id="labels" aria-hidden="true"></div>
+
       <div class="hero__copy">
         <h1>I build AI agents that hold up in production.</h1>
         <p class="hero__lede">
-          I'm Vishnu, an AI Engineer at Tata Consultancy Services. I design agentic workflows that connect
-          LLMs to tools, APIs and enterprise systems, and I release them the way I released backend services
-          at Quantiphi: validated, observable, and promoted through QA, UAT and production.
+          I'm Vishnu, an AI Engineer at Tata Consultancy Services. I connect LLMs to tools, APIs and
+          enterprise systems, and release them through QA, UAT and production.
         </p>
         <div class="hero__actions">
           <a class="btn" href="mailto:vishnu4916@gmail.com">Email me</a>
@@ -49,33 +51,11 @@
         </div>
       </div>
 
-      <div class="hero__run">
-        <div class="stage" id="stage">
-          <canvas id="graph" aria-hidden="true"></canvas>
-          <div class="stage__labels" id="labels" aria-hidden="true"></div>
-          <p class="stage__hint" aria-hidden="true">Drag to rotate</p>
-        </div>
-
-        <div class="trace" id="trace">
-          <div class="trace__head">
-            <p class="trace__title">Agent run: should you talk to Vishnu?</p>
-            <button class="trace__replay" id="replay" type="button" hidden>Replay run</button>
-          </div>
-          <ol class="trace__steps">
-            <li data-node="plan"><span class="trace__kind">plan</span><span class="trace__text">Check: builds agents, connects systems, ships safely.</span></li>
-            <li data-node="llm"><span class="trace__kind">llm</span><span class="trace__text">AI Engineer at TCS since Apr 2026, building agents.</span></li>
-            <li data-node="tools"><span class="trace__kind">tool</span><span class="trace__text"><code>projects.search("agent")</code> found 3 agent systems.</span></li>
-            <li data-node="apis"><span class="trace__kind">api</span><span class="trace__text"><code>releases.history()</code> QA, UAT, prod: 91% on time.</span></li>
-            <li data-node="memory"><span class="trace__kind">memory</span><span class="trace__text">Recalled: debugging time cut by about 54% on GCP.</span></li>
-            <li data-node="evals"><span class="trace__kind">eval</span><span class="trace__text">7 certifications, each with an issuer link.</span></li>
-            <li data-node="deploy" class="trace__answer"><span class="trace__kind">answer</span><span class="trace__text">Yes. Next step: <a href="mailto:vishnu4916@gmail.com">vishnu4916@gmail.com</a></span></li>
-          </ol>
-        </div>
-      </div>
+      <p class="hero__hint" aria-hidden="true">Drag to rotate</p>
     </section>
 
     <!-- ───────────── Fit ───────────── -->
-    <section class="band band--light" id="fit">
+    <section class="band" id="fit">
       <div class="wrap">
         <h2>What agent and forward-deployed roles ask for, and where I've done it</h2>
         <p class="section__lede">Every line on the right comes from my work at TCS and Quantiphi or from code you can open on GitHub.</p>
@@ -216,7 +196,7 @@
     </section>
 
     <!-- ───────────── Experience ───────────── -->
-    <section class="band band--raised" id="experience">
+    <section class="band" id="experience">
       <div class="wrap">
         <h2>Experience</h2>
 
@@ -285,7 +265,7 @@
     </section>
 
     <!-- ───────────── Credentials ───────────── -->
-    <section class="band band--light" id="credentials">
+    <section class="band" id="credentials">
       <div class="wrap">
         <h2>Credentials</h2>
 

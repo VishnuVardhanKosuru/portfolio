@@ -12,14 +12,14 @@ Plain HTML, CSS and JavaScript modules. There is no build step: GitHub Pages ser
 | :-- | :-- |
 | `index.html` | All page content |
 | `css/site.css` | Styles |
-| `js/main.js` | Plays the agent run in the hero |
-| `js/graph.js` | The Three.js agent graph |
+| `js/main.js` | Starts the hero scene |
+| `js/scene.js` | The Three.js brain, orbitals, starfield and shooting stars, all generated in code |
 | `vendor/` | Three.js r187, vendored so the site has no runtime CDN dependency for scripts |
 | `assets/` | Photo, favicon and resume PDF |
 
 ## Run it locally
 
-ES modules need a web server, so opening `index.html` from disk won't load the 3D graph.
+ES modules need a web server, so opening `index.html` from disk won't load the 3D scene.
 
 ```bash
 python3 -m http.server 4173
@@ -29,4 +29,4 @@ Then open http://localhost:4173.
 
 ## Updating content
 
-Edit `index.html`. The steps of the hero's agent run are the `<li>` items inside `.trace__steps`; each one names the graph node it lights in `data-node`.
+Edit `index.html`. The words that orbit the brain are the `label` values in the `ORBITS` list at the top of `js/scene.js`.
