@@ -3,9 +3,9 @@
 // in code, so there is no model file.
 import * as THREE from '../vendor/three.module.min.js';
 
-// The brain is the one coloured thing on the page: violet at the base, cyan on top.
-const COL_A = 0x8a5cff;
-const COL_B = 0x35e0ff;
+// The brain is the one coloured thing on the page: a single blue.
+const COL_A = 0x35c8ff;
+const COL_B = 0x35c8ff;
 
 const ORBITS = [
   { r: 2.25, tilt: [1.15, 0.0, 0.35], speed: 0.55, sats: [{ a: 0.0, label: 'Agents' }, { a: Math.PI, label: 'LLMs' }] },
@@ -174,7 +174,7 @@ export function createScene({ host, sky, canvas, labelLayer, reducedMotion }) {
 
   // Soft halo behind the brain.
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: dot, color: 0x5a7dff, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending,
+    map: dot, color: 0x2f9dff, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending,
   }));
   halo.scale.setScalar(7.5);
   world.add(halo);
