@@ -2,7 +2,7 @@
 const hero = document.getElementById('top');
 
 try {
-  const { createScene } = await import('./scene.js?v=4');
+  const { createScene } = await import('./scene.js?v=5');
   createScene({
     host: hero,
     sky: document.getElementById('sky'),

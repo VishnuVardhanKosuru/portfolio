@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vishnu Vardhan Kosuru | AI Engineer, agentic systems</title>
-  <meta name="description" content="Vishnu Vardhan Kosuru is an AI Engineer at TCS who builds AI agents and ships them to production, with a cloud and backend background from Quantiphi.">
+  <meta name="description" content="Vishnu Vardhan Kosuru is an AI Engineer at TCS building AI agents, with a backend and Google Cloud background from Quantiphi.">
   <meta property="og:title" content="Vishnu Vardhan Kosuru | AI Engineer, agentic systems">
-  <meta property="og:description" content="I build AI agents that hold up in production: agent design, tool orchestration, evaluation, and releases through QA, UAT and prod.">
+  <meta property="og:description" content="I build AI agents with a backend engineer's discipline: tool orchestration, evals, and guardrails that fail closed.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vishnuvardhankosuru.github.io/portfolio/">
   <meta name="theme-color" content="#000000">
@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=4">
-  <script type="module" src="js/main.js?v=4"></script>
+  <link rel="stylesheet" href="css/site.css?v=5">
+  <script type="module" src="js/main.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,10 +28,9 @@
   <header class="nav">
     <a class="nav__name" href="#top">Vishnu Vardhan Kosuru</a>
     <nav class="nav__links" aria-label="Sections">
-      <a href="#fit">Fit</a>
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
-      <a href="#stack">Stack</a>
+      <a href="#skills">Skills</a>
       <a href="#credentials">Credentials</a>
     </nav>
     <a class="btn btn--small" href="#contact">Get in touch</a>
@@ -43,10 +42,10 @@
     <section class="hero" id="top">
       <div class="hero__copy">
         <p class="hero__status"><span></span>Open to new opportunities</p>
-        <h1>I build AI agents that hold up in production.</h1>
+        <h1>I build AI agents with a backend engineer's discipline.</h1>
         <p class="hero__lede">
-          I'm Vishnu, an AI Engineer at Tata Consultancy Services. I connect LLMs to tools, APIs and
-          enterprise systems, and release them through QA, UAT and production.
+          I'm Vishnu, an AI Engineer at TCS. Two years in: I shipped backend services on Google Cloud
+          at Quantiphi, and now build agents that connect LLMs to tools, APIs and enterprise systems.
         </p>
         <div class="hero__actions">
           <a class="btn" href="mailto:vishnu4916@gmail.com">Email me</a>
@@ -55,67 +54,6 @@
       </div>
 
       <p class="hero__hint" aria-hidden="true">Drag to rotate</p>
-    </section>
-
-    <!-- ───────────── Fit ───────────── -->
-    <section class="band" id="fit">
-      <div class="wrap">
-        <h2>What agent and forward-deployed roles ask for, and where I've done it</h2>
-        <p class="section__lede">Every line on the right comes from my work at TCS and Quantiphi or from code you can open on GitHub.</p>
-
-        <dl class="ledger">
-          <div class="ledger__row">
-            <dt>Turn a vague business problem into a working agent</dt>
-            <dd>
-              At TCS I design agentic solutions end to end: agent design, prompt engineering, workflow
-              orchestration, evaluation and backend integration.
-              <span class="ledger__src">TCS, 2026 to now</span>
-            </dd>
-          </div>
-          <div class="ledger__row">
-            <dt>Connect models to the systems a business already runs on</dt>
-            <dd>
-              I integrate LLMs with tools, APIs and enterprise workflows. Before that I built features and
-              fixed critical defects across multiple backend microservices.
-              <span class="ledger__src">TCS and Quantiphi</span>
-            </dd>
-          </div>
-          <div class="ledger__row">
-            <dt>Keep the model away from decisions it shouldn't make</dt>
-            <dd>
-              In Paytm Agentic Pay the model proposes a payment and deterministic code authorises it.
-              When the system is unsure it asks the user. At Quantiphi I added data validation and reCAPTCHA
-              that eliminated data leakage in logs and improved input security by 97%.
-              <span class="ledger__src">Paytm Agentic Pay, Quantiphi</span>
-            </dd>
-          </div>
-          <div class="ledger__row">
-            <dt>Ship it, then keep it running</dt>
-            <dd>
-              I ran deployments across QA, UAT and production with 91% smooth, on-time releases, and cut
-              incident resolution and debugging time by about 54% using GCP Logging, Error Reporting and Monitoring.
-              <span class="ledger__src">Quantiphi, 2025 to 2026</span>
-            </dd>
-          </div>
-          <div class="ledger__row">
-            <dt>Work directly with the people who own the problem</dt>
-            <dd>
-              I refined requirements and validated fixes with teammates and senior engineers, which lifted
-              team delivery efficiency by 45%. I also researched and documented solution options for a new
-              product initiative, and led a C++ workshop for 60 students with a team of 7.
-              <span class="ledger__src">Quantiphi, Amrita</span>
-            </dd>
-          </div>
-          <div class="ledger__row">
-            <dt>Pick up a new stack quickly</dt>
-            <dd>
-              Seven certifications since 2024 across Claude, Google Cloud, Terraform and Oracle, and shipped
-              projects in Python, TypeScript, Java and Android.
-              <span class="ledger__src"><a href="#credentials">See credentials</a></span>
-            </dd>
-          </div>
-        </dl>
-      </div>
     </section>
 
     <!-- ───────────── Work ───────────── -->
@@ -128,13 +66,17 @@
             <h3>Paytm Agentic Pay</h3>
             <p class="feature__line">The model proposes. Deterministic code disposes.</p>
             <p>
-              A payment agent that can act on requests like “pay my electricity bill” without any language
-              model holding the authority to move money. AI steps parse, rank and judge; plain code finds,
-              counts and makes the final call. When the system is uncertain it asks for confirmation or
-              blocks the payment.
+              A payment agent for requests like “pay my electricity bill”. Gemini parses, ranks and
+              judges. Plain code finds the payee, counts the history and makes the final call from a
+              17-rule table. No model can move money, and doubt always becomes a confirmation or a block.
             </p>
+            <ul class="facts">
+              <li><b>0 of 5</b> adversarial requests auto-paid in the eval</li>
+              <li><b>0 of 3</b> auto-paid while a pipeline stage was failing</li>
+              <li><b>Fails closed:</b> a unit test covers every combination of stage failures</li>
+            </ul>
             <ul class="tags">
-              <li>TypeScript</li><li>Node and Hono</li><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>Zustand</li>
+              <li>TypeScript</li><li>Hono</li><li>Gemini</li><li>Next.js</li>
             </ul>
             <a class="link" href="https://github.com/VishnuVardhanKosuru/PaytmXAi">Read the code on GitHub</a>
           </div>
@@ -152,49 +94,32 @@
 
         <div class="projects">
           <article class="project">
-            <h3><a href="https://github.com/VishnuVardhanKosuru/Agentic-KYC-Intelligence-Platform">Agentic KYC Intelligence Platform</a></h3>
-            <p>Thirteen specialised agents run customer due diligence from start to finish, behind a FastAPI backend and a React front end.</p>
-            <ul class="tags"><li>Python</li><li>FastAPI</li><li>React</li><li>Multi-agent</li></ul>
-          </article>
-
-          <article class="project">
             <h3><a href="https://github.com/VishnuVardhanKosuru/ADO-Agent">ADO-Agent</a></h3>
-            <p>Reads a planning document and creates the whole Azure DevOps backlog: hierarchy, acceptance criteria, priorities and parent-child links. Gemini extracts the work items and an MCP server writes them.</p>
-            <ul class="tags"><li>Node.js</li><li>Gemini</li><li>MCP</li><li>Azure DevOps</li></ul>
+            <p>Turns a planning document into a full Azure DevOps backlog. Gemini extracts the work items, code orders them so parents are created first, and an MCP server writes them with hierarchy, acceptance criteria and priorities.</p>
+            <ul class="tags"><li>Node.js</li><li>Gemini</li><li>MCP</li></ul>
           </article>
 
           <article class="project">
-            <h3><a href="https://github.com/VishnuVardhanKosuru/Baxter-V2.0">Baxter</a></h3>
-            <p>Parses requirements documents and manual test cases, links them with fuzzy matching, and generates Cucumber scenarios and Selenium pytest scripts in one structured LLM call.</p>
-            <ul class="tags"><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>React</li></ul>
+            <h3><a href="https://github.com/VishnuVardhanKosuru/Agentic-KYC-Intelligence-Platform">Agentic KYC Intelligence Platform</a></h3>
+            <p>An orchestrator runs 13 agents through customer due diligence: document extraction, sanctions screening, risk scoring and a decision, with an audit trail and a human review step.</p>
+            <ul class="tags"><li>Python</li><li>FastAPI</li><li>React</li></ul>
           </article>
 
           <article class="project">
             <h3><a href="https://github.com/VishnuVardhanKosuru/Legal.ai">Legal.ai</a></h3>
-            <p>A legal document assistant that answers only from the document you give it, quotes the clause it relies on, and says so when the document doesn't cover the question. Containerised for Cloud Run.</p>
+            <p>Answers questions about a contract using only that document. It quotes the clause it relies on, says when the document doesn't cover the question, and sanitises input against prompt injection.</p>
             <ul class="tags"><li>Next.js</li><li>Gemini</li><li>Cloud Run</li></ul>
             <a class="link" href="https://legal-ai-me-6f8d.vercel.app">Open the live app</a>
           </article>
 
           <article class="project">
             <h3><a href="https://github.com/VishnuVardhanKosuru/TRON-main">TRON</a></h3>
-            <p>A private personal assistant that runs entirely on one Android phone: a Next.js app, a SQLite file and a local llama.cpp server. It answers questions about your own data through tool calls.</p>
-            <ul class="tags"><li>Next.js</li><li>SQLite</li><li>llama.cpp</li><li>Qwen3</li></ul>
-          </article>
-
-          <article class="project">
-            <h3><a href="https://github.com/VishnuVardhanKosuru/PayFlow">PayFlow</a></h3>
-            <p>A mobile-first expense tracker that installs on iPhone as a PWA, so logging an expense takes two taps.</p>
-            <ul class="tags"><li>Next.js</li><li>Supabase</li><li>PWA</li></ul>
-            <a class="link" href="https://pay-flow-sable.vercel.app">Open the live app</a>
+            <p>A personal assistant that runs entirely on one Android phone, with no cloud account. A local llama.cpp server runs Qwen3 and answers questions about your own data through tool calls.</p>
+            <ul class="tags"><li>Next.js</li><li>SQLite</li><li>llama.cpp</li></ul>
           </article>
         </div>
 
-        <p class="work__more">
-          Also on GitHub: <a href="https://github.com/VishnuVardhanKosuru/DoseMate">DoseMate</a>, an Android
-          medication reminder app in Java and SQLite, and
-          <a href="https://github.com/VishnuVardhanKosuru?tab=repositories">the rest of my repositories</a>.
-        </p>
+        <p class="work__more"><a href="https://github.com/VishnuVardhanKosuru?tab=repositories">More on GitHub</a></p>
       </div>
     </section>
 
@@ -209,9 +134,8 @@
             <div>
               <h3>AI Engineer, Tata Consultancy Services</h3>
               <ul>
-                <li>Build scalable AI agents and intelligent workflows, with a focus on autonomous task execution, tool orchestration and reliable agent behaviour.</li>
-                <li>Design agentic solutions that integrate LLMs, tools, APIs and enterprise workflows to solve complex business problems.</li>
-                <li>Work across the AI engineering lifecycle: agent design, prompt engineering, workflow orchestration, evaluation and backend integration.</li>
+                <li>Build AI agents and agentic workflows that integrate LLMs with tools, APIs and enterprise systems.</li>
+                <li>Own the full lifecycle: agent design, prompt engineering, orchestration, evaluation and backend integration.</li>
               </ul>
             </div>
           </li>
@@ -220,10 +144,10 @@
             <div>
               <h3>Framework Engineer, Quantiphi Analytics</h3>
               <ul>
-                <li>Developed backend features, resolved critical defects and improved service reliability across multiple microservices.</li>
-                <li>Diagnosed production and cloud issues with GCP Logging, Error Reporting and Monitoring, cutting incident resolution and debugging time by about 54%.</li>
-                <li>Implemented data validation and reCAPTCHA, eliminating data leakage in logs and improving input security by 97%.</li>
-                <li>Managed deployments across QA, UAT and production with 91% smooth, on-time releases.</li>
+                <li>Built features and fixed critical defects across multiple backend microservices.</li>
+                <li>Cut incident resolution and debugging time by about 54% using GCP Logging, Error Reporting and Monitoring.</li>
+                <li>Added input validation and reCAPTCHA that stopped data leaking into logs on the main website.</li>
+                <li>Ran deployments across QA, UAT and production.</li>
               </ul>
             </div>
           </li>
@@ -232,9 +156,7 @@
             <div>
               <h3>Framework Engineer Intern, Quantiphi Analytics</h3>
               <ul>
-                <li>Worked hands-on with GCP services, logging, monitoring and deployment workflows.</li>
-                <li>Wrote Terraform for resource provisioning and cloud automation.</li>
-                <li>Earned the Google Associate Cloud Engineer and Terraform Associate certifications during the internship.</li>
+                <li>Worked on GCP and Terraform, and earned the Google Associate Cloud Engineer and Terraform Associate certifications.</li>
               </ul>
             </div>
           </li>
@@ -243,8 +165,7 @@
             <div>
               <h3>Unity Game Developer Intern, AMMACHI Labs</h3>
               <ul>
-                <li>Worked on empathy recognition in a Unity game, using Python and data analysis to improve the user experience.</li>
-                <li>Built interactive in-game forms and generated data reports from the responses.</li>
+                <li>Built in-game forms and data reports for an empathy recognition game, using Unity and Python.</li>
               </ul>
             </div>
           </li>
@@ -252,17 +173,15 @@
       </div>
     </section>
 
-    <!-- ───────────── Stack ───────────── -->
-    <section class="band" id="stack">
+    <!-- ───────────── Skills ───────────── -->
+    <section class="band" id="skills">
       <div class="wrap">
-        <h2>Stack</h2>
+        <h2>Skills</h2>
         <dl class="stack">
-          <div><dt>AI and agents</dt><dd>Agentic AI, LLMs, RAG systems, prompt engineering, Claude, ChatGPT, Gemini, MCP</dd></div>
-          <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Java, C++, SQL</dd></div>
-          <div><dt>Backend and web</dt><dd>FastAPI, React, Next.js, Angular, Supabase</dd></div>
-          <div><dt>Cloud and DevOps</dt><dd>Google Cloud Platform, Terraform, Docker, Kubernetes, GitHub Actions, CI/CD, SonarQube, Linux shell scripting</dd></div>
-          <div><dt>Data</dt><dd>PostgreSQL, MongoDB, SQLite</dd></div>
-          <div><dt>Mobile</dt><dd>Android, PWA</dd></div>
+          <div><dt>Agents and LLMs</dt><dd>Agent design, tool orchestration, MCP, RAG, prompt engineering, evaluation, Claude, Gemini</dd></div>
+          <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Java, SQL, C++</dd></div>
+          <div><dt>Backend and web</dt><dd>FastAPI, Node.js, React, Next.js, Angular, PostgreSQL, MongoDB, SQLite, Supabase</dd></div>
+          <div><dt>Cloud and delivery</dt><dd>Google Cloud, Terraform, Docker, Kubernetes, GitHub Actions, CI/CD, Linux</dd></div>
         </dl>
       </div>
     </section>
@@ -276,36 +195,39 @@
           <div>
             <h3>Certifications</h3>
             <ul class="certs">
-              <li><a href="https://www.credly.com/badges/fa2635b3-ce1f-4145-ad48-5f210dba3eae/public_url">Claude Certified Developer, Foundations (CCDV-F)</a><span>2026</span></li>
+              <li><a href="https://www.credly.com/badges/fa2635b3-ce1f-4145-ad48-5f210dba3eae/public_url">Claude Certified Developer, Foundations</a><span>2026</span></li>
               <li><a href="https://www.credly.com/badges/f696f119-1315-4124-a18b-68caede1e1d6/public_url">Google Professional Cloud Architect</a><span>2025</span></li>
               <li><a href="https://www.credly.com/badges/e9b45d19-91f9-4ef8-9b1e-bca9ec581b5e/public_url">Google Associate Cloud Engineer</a><span>2025</span></li>
-              <li><a href="https://www.credly.com/badges/85e44e90-7190-4d70-8c0e-ed6526e170f6/public_url">HashiCorp Certified: Terraform Associate (003)</a><span>2025</span></li>
-              <li><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=7CF85EE7EF63199BA31C4816AE046A30B6E885E9DAEF9055AF7FF460D5A94336">Oracle APEX Cloud Certified Developer Professional</a><span>2025</span></li>
-              <li><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=012779DA268CE650BC30BDF89CE87AA2F819286F624F89F8EA0AB07C6211F2BF">Oracle Cloud Infrastructure 2025 AI Foundations Associate</a><span>2025</span></li>
-              <li><a href="https://www.coursera.org/account/accomplishments/specialization/84SUJTVQV8AP">Google Data Analyst</a><span>2024</span></li>
+              <li><a href="https://www.credly.com/badges/85e44e90-7190-4d70-8c0e-ed6526e170f6/public_url">HashiCorp Terraform Associate (003)</a><span>2025</span></li>
             </ul>
-            <p class="creds__note">Each link opens the issuer's verification page.</p>
+            <p class="creds__note">
+              Also:
+              <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=7CF85EE7EF63199BA31C4816AE046A30B6E885E9DAEF9055AF7FF460D5A94336">Oracle APEX Cloud Developer Professional</a>,
+              <a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=012779DA268CE650BC30BDF89CE87AA2F819286F624F89F8EA0AB07C6211F2BF">OCI 2025 AI Foundations Associate</a> and
+              <a href="https://www.coursera.org/account/accomplishments/specialization/84SUJTVQV8AP">Google Data Analyst</a>.
+              Every link opens the issuer's verification page.
+            </p>
           </div>
 
           <div>
             <h3>Research</h3>
             <ul class="papers">
               <li>
-                <p class="papers__title">Developing a Geriatric Depression Chatbot: A Technological Approach for Elderly Mental Health Support</p>
-                <p>Submitted to ICCCNT at IIT Indore, 2025</p>
-              </li>
-              <li>
                 <p class="papers__title"><a href="https://ieeexplore.ieee.org/abstract/document/10800778">Contrastive Representation Learning for Multimodal Single-Cell RNA-Seq Data Integration</a></p>
-                <p>Presented at the 8th ICECA, RVS Technical Campus, Coimbatore, 2024</p>
+                <p>ICECA 2024</p>
               </li>
               <li>
                 <p class="papers__title"><a href="https://ieeexplore.ieee.org/abstract/document/10726187">CTG-Based Fetal Health Prediction: A Comparative Study of Machine Learning Models</a></p>
-                <p>Submitted to ICCCNT at IIT Mandi, 2024</p>
+                <p>ICCCNT 2024, IIT Mandi</p>
+              </li>
+              <li>
+                <p class="papers__title">Developing a Geriatric Depression Chatbot for Elderly Mental Health Support</p>
+                <p>Submitted to ICCCNT 2025, IIT Indore</p>
               </li>
             </ul>
 
             <h3>Education</h3>
-            <p class="edu">B.Tech in Computer Science and Engineering, Amrita Vishwa Vidyapeetham, Kollam. GPA 8.28.</p>
+            <p class="edu">B.Tech, Computer Science and Engineering, Amrita Vishwa Vidyapeetham. GPA 8.28.</p>
           </div>
         </div>
       </div>
@@ -318,8 +240,7 @@
         <div>
           <h2>I'm looking for my next opportunity.</h2>
           <p class="contact__lede">
-            If you have a role in agentic AI or forward-deployed engineering, or you know of one,
-            please ping me. Email is the fastest way to reach me.
+            If you have an agentic AI or forward-deployed engineering role, or know of one, please ping me.
           </p>
           <a class="contact__email" href="mailto:vishnu4916@gmail.com">vishnu4916@gmail.com</a>
           <ul class="contact__links">
