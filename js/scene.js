@@ -1,6 +1,11 @@
-// Hero scene: a point-cloud brain with orbiting satellites, a starfield and
-// shooting stars. Everything is generated in code, so there is no model file.
+// Page-wide sky (starfield and shooting stars) on a fixed canvas, plus the
+// hero's point-cloud brain with orbiting satellites. Everything is generated
+// in code, so there is no model file.
 import * as THREE from '../vendor/three.module.min.js';
+
+// The brain is the one coloured thing on the page: violet at the base, cyan on top.
+const COL_A = 0x8a5cff;
+const COL_B = 0x35e0ff;
 
 const ORBITS = [
   { r: 2.25, tilt: [1.15, 0.0, 0.35], speed: 0.55, sats: [{ a: 0.0, label: 'Agents' }, { a: Math.PI, label: 'LLMs' }] },
@@ -44,11 +49,10 @@ function buildBrain() {
     d.randomDirection();
     let x = d.x * (1.0 - 0.12 * d.z);
     let y = d.y * (0.84 - 0.05 * d.z);
-    let z = d.z * 1.24;
-    if (y < 0) y *= 0.7;                                   // flatter underside
+    let z = d.z * 1.16;
+    if (y < 0) y *= 0.86;                                  // slightly flatter underside
     const temporal = Math.exp(-((y + 0.26) ** 2) / 0.05 - ((z - 0.18) ** 2) / 0.35);
-    x += Math.sign(x) * 0.1 * temporal;                    // temporal lobes
-    y -= 0.07 * temporal;
+    x += Math.sign(x) * 0.04 * temporal;                   // soften the sides
     const mid = Math.exp(-(x * x) / 0.012);
     if (y > -0.1) y -= 0.17 * mid;                         // fissure between hemispheres
     x += Math.sign(x) * 0.035;
@@ -60,25 +64,6 @@ function buildBrain() {
     made++;
   }
 
-  // Cerebellum: tucked under the back, with fine horizontal striations.
-  made = 0;
-  while (made < 2400) {
-    d.randomDirection();
-    const x = d.x * 0.6, y = d.y * 0.3 - 0.52, z = d.z * 0.4 - 0.8;
-    const stripe = 0.5 + 0.5 * Math.sin(y * 70 + Math.sin(x * 6) * 1.5);
-    if (Math.random() > 0.15 + 0.85 * stripe) continue;
-    push(x, y, z, 0.25 + 0.6 * stripe);
-    made++;
-  }
-
-  // Brain stem.
-  for (let i = 0; i < 600; i++) {
-    const t = Math.random();
-    const ang = Math.random() * Math.PI * 2;
-    const r = 0.15 - 0.05 * t;
-    push(Math.cos(ang) * r, -0.5 - t * 0.7, -0.38 + t * 0.12 + Math.sin(ang) * r, 0.45);
-  }
-
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.setAttribute('aShade', new THREE.Float32BufferAttribute(shade, 1));
@@ -86,23 +71,26 @@ function buildBrain() {
   return geo;
 }
 
-// Short lines between nearby surface points, read as neural wiring.
-function buildSynapses(brainGeo) {
+// A sparse network laid over the surface: bright nodes joined to their
+// nearest neighbours.
+function buildNetwork(brainGeo) {
   const p = brainGeo.getAttribute('position');
-  const pick = Array.from({ length: 1100 }, () => Math.floor(Math.random() * CEREBRUM));
-  const a = new THREE.Vector3(), b = new THREE.Vector3();
-  const pts = [];
-  for (const i of pick) {
-    a.fromBufferAttribute(p, i);
-    for (let k = 0; k < 30; k++) {
-      b.fromBufferAttribute(p, pick[Math.floor(Math.random() * pick.length)]);
-      const dist = a.distanceTo(b);
-      if (dist > 0.12 && dist < 0.34) { pts.push(a.x, a.y, a.z, b.x, b.y, b.z); break; }
-    }
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
-  return geo;
+  const nodes = Array.from({ length: 150 }, () => new THREE.Vector3().fromBufferAttribute(p, Math.floor(Math.random() * CEREBRUM)).multiplyScalar(1.02));
+  const nodePos = [], linkPos = [];
+  nodes.forEach((a, i) => {
+    nodePos.push(a.x, a.y, a.z);
+    nodes
+      .map((b, j) => ({ j, d: a.distanceTo(b) }))
+      .filter((o) => o.j !== i && o.d < 0.6)
+      .sort((x, y) => x.d - y.d)
+      .slice(0, 3)
+      .forEach(({ j }) => { if (j > i) { const b = nodes[j]; linkPos.push(a.x, a.y, a.z, b.x, b.y, b.z); } });
+  });
+  const nodeGeo = new THREE.BufferGeometry();
+  nodeGeo.setAttribute('position', new THREE.Float32BufferAttribute(nodePos, 3));
+  const linkGeo = new THREE.BufferGeometry();
+  linkGeo.setAttribute('position', new THREE.Float32BufferAttribute(linkPos, 3));
+  return { nodeGeo, linkGeo };
 }
 
 const BRAIN_VERT = /* glsl */ `
@@ -112,7 +100,10 @@ const BRAIN_VERT = /* glsl */ `
   uniform float uScale;
   uniform float uWave;
   uniform vec3 uOrigin;
+  uniform vec3 uColA;
+  uniform vec3 uColB;
   varying float vAlpha;
+  varying vec3 vColor;
   void main() {
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     vec3 n = normalize(normalMatrix * normalize(position));
@@ -120,6 +111,8 @@ const BRAIN_VERT = /* glsl */ `
     float twinkle = 0.78 + 0.22 * sin(uTime * 1.7 + aSeed * 6.2831);
     float wave = exp(-pow((length(position - uOrigin) - uWave) * 5.5, 2.0));
     vAlpha = (aShade * twinkle + wave * 1.1) * facing;
+    float t = smoothstep(-0.9, 0.9, position.y * 0.9 + position.z * 0.55 + position.x * 0.25);
+    vColor = mix(mix(uColA, uColB, t), vec3(1.0), clamp(wave * 0.85, 0.0, 1.0));
     float size = 0.019 * (0.7 + 0.6 * fract(aSeed * 7.31)) * (1.0 + wave * 1.3);
     gl_PointSize = size * uScale / -mv.z;
     gl_Position = projectionMatrix * mv;
@@ -128,14 +121,15 @@ const BRAIN_VERT = /* glsl */ `
 
 const BRAIN_FRAG = /* glsl */ `
   varying float vAlpha;
+  varying vec3 vColor;
   void main() {
     float r = length(gl_PointCoord - 0.5);
     float a = smoothstep(0.5, 0.08, r) * vAlpha;
-    gl_FragColor = vec4(vec3(1.0), a);
+    gl_FragColor = vec4(vColor, a);
   }
 `;
 
-export function createScene({ host, canvas, labelLayer, reducedMotion }) {
+export function createScene({ host, sky, canvas, labelLayer, reducedMotion }) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -165,17 +159,22 @@ export function createScene({ host, canvas, labelLayer, reducedMotion }) {
     fragmentShader: BRAIN_FRAG,
     uniforms: {
       uTime: { value: 0 }, uScale: { value: 1 }, uWave: { value: -1 }, uOrigin: { value: new THREE.Vector3(0, 0.5, 1) },
+      uColA: { value: new THREE.Color(COL_A) }, uColB: { value: new THREE.Color(COL_B) },
     },
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   });
   brain.add(new THREE.Points(brainGeo, brainMat));
-  brain.add(new THREE.LineSegments(buildSynapses(brainGeo), new THREE.LineBasicMaterial({
-    color: 0xffffff, transparent: true, opacity: 0.07, depthWrite: false, blending: THREE.AdditiveBlending,
+  const { nodeGeo, linkGeo } = buildNetwork(brainGeo);
+  brain.add(new THREE.LineSegments(linkGeo, new THREE.LineBasicMaterial({
+    color: 0x9fd8ff, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending,
+  })));
+  brain.add(new THREE.Points(nodeGeo, new THREE.PointsMaterial({
+    map: dot, color: 0xd8f4ff, size: 0.13, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true,
   })));
 
   // Soft halo behind the brain.
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: dot, color: 0xffffff, transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending,
+    map: dot, color: 0x5a7dff, transparent: true, opacity: 0.2, depthWrite: false, blending: THREE.AdditiveBlending,
   }));
   halo.scale.setScalar(7.5);
   world.add(halo);
@@ -307,9 +306,9 @@ export function createScene({ host, canvas, labelLayer, reducedMotion }) {
   }
 
   // ── Layout ──
-  let w = 1, h = 1, dirty = true;
+  let w = 1, h = 1, dirty = true, baseY = 0, unitsPerPx = 0;
   function resize() {
-    const r = host.getBoundingClientRect();
+    const r = sky.getBoundingClientRect();
     w = Math.max(1, r.width); h = Math.max(1, r.height);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -319,17 +318,21 @@ export function createScene({ host, canvas, labelLayer, reducedMotion }) {
     if (camera.aspect > 1.15) {
       // Wide: brain sits right of the copy.
       world.scale.setScalar(Math.min(1, (visW * 0.265) / 3.3));
-      world.position.set(visW * 0.2, 0.05, 0);
+      world.position.set(visW * 0.2, 0, 0);
+      baseY = 0.05;
     } else {
       // Tall: brain sits above the copy.
       world.scale.setScalar(Math.min(0.85, (visW * 0.5) / 3.0));
-      world.position.set(0, visH * 0.2, 0);
+      world.position.set(0, 0, 0);
+      baseY = visH * 0.23;
     }
+    unitsPerPx = visH / h;
     brainMat.uniforms.uScale.value = renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)));
     dirty = true;
     schedule();
   }
-  new ResizeObserver(resize).observe(host);
+  new ResizeObserver(resize).observe(sky);
+  window.addEventListener('scroll', () => { dirty = true; schedule(); }, { passive: true });
 
   // ── Pointer: drag to spin the brain, move to tilt the whole system ──
   let rotY = -0.6, rotX = 0.12, velY = 0, tiltX = 0, tiltY = 0, eTiltX = 0, eTiltY = 0;
@@ -356,7 +359,7 @@ export function createScene({ host, canvas, labelLayer, reducedMotion }) {
   window.addEventListener('pointercancel', endDrag);
 
   // ── Loop ──
-  let visible = true, running = false, last = 0, time = 0, waveT = 9;
+  let running = false, last = 0, time = 0, waveT = 9;
   const p = brainGeo.getAttribute('position');
 
   function frame(now) {
@@ -401,6 +404,10 @@ export function createScene({ host, canvas, labelLayer, reducedMotion }) {
       }
     }
 
+    // The canvas is fixed to the viewport, so move the brain up as the page scrolls.
+    world.position.y = baseY + window.scrollY * unitsPerPx;
+    world.visible = window.scrollY < h * 1.3;
+    labelLayer.style.visibility = world.visible ? 'visible' : 'hidden';
     brain.rotation.set(rotX, rotY, 0);
     world.rotation.set(eTiltX, eTiltY, 0);
 
@@ -421,13 +428,12 @@ export function createScene({ host, canvas, labelLayer, reducedMotion }) {
   }
 
   function schedule() {
-    if (running || !visible || document.hidden) return;
+    if (running || document.hidden) return;
     if (reducedMotion && !dirty) return;
     running = true;
     requestAnimationFrame(frame);
   }
 
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(host);
   document.addEventListener('visibilitychange', schedule);
 
   resize();

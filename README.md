@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript modules. There is no build step: GitHub Pages ser
 | `index.html` | All page content |
 | `css/site.css` | Styles |
 | `js/main.js` | Starts the hero scene |
-| `js/scene.js` | The Three.js brain, orbitals, starfield and shooting stars, all generated in code |
+| `js/scene.js` | The Three.js scene, generated in code: a page-wide starfield with shooting stars, plus the brain and its orbitals in the hero |
 | `vendor/` | Three.js r187, vendored so the site has no runtime CDN dependency for scripts |
 | `assets/` | Photo, favicon and resume PDF |
 

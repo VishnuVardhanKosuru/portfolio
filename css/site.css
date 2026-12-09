@@ -32,6 +32,7 @@ body {
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { max-width: 100%; height: auto; display: block; }
+main { position: relative; z-index: 1; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 6px; }
@@ -98,7 +99,7 @@ h3 { font-family: var(--display); font-weight: 650; font-size: 1.25rem; line-hei
 
 /* ───────── Hero ───────── */
 .hero {
-  position: relative; overflow: hidden;
+  position: relative;
   min-height: 100svh;
   display: flex; align-items: center;
   padding: 7rem var(--gutter) 4rem;
@@ -106,11 +107,13 @@ h3 { font-family: var(--display); font-weight: 650; font-size: 1.25rem; line-hei
   cursor: grab;
 }
 .hero.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
-.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero.no-webgl canvas, .hero.no-webgl .hero__labels, .hero.no-webgl .hero__hint { display: none; }
+.hero.no-webgl .hero__hint { display: none; }
 
-.hero__labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.hero__labels span {
+/* Fixed sky behind the whole page: stars, shooting stars and the hero's brain. */
+.sky { position: fixed; inset: 0; height: 100lvh; z-index: 0; pointer-events: none; overflow: hidden; }
+.sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sky__labels { position: absolute; inset: 0; }
+.sky__labels span {
   position: absolute; left: 0; top: 0;
   font: 500 .76rem/1 var(--mono); letter-spacing: .02em; color: var(--fg);
   white-space: nowrap; will-change: transform, opacity;
@@ -123,6 +126,14 @@ h3 { font-family: var(--display); font-weight: 650; font-size: 1.25rem; line-hei
 }
 .hero__copy > * { max-width: 34rem; }
 .hero__copy a { pointer-events: auto; }
+.hero__status {
+  display: inline-flex; align-items: center; gap: .55rem;
+  margin-bottom: 1.4rem; padding: .4rem .85rem .4rem .7rem;
+  font-size: .88rem; color: var(--soft);
+  border-radius: 999px; border: 1px solid var(--glass-line); background: var(--glass);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.hero__status span { width: .5rem; height: .5rem; border-radius: 50%; background: var(--fg); box-shadow: 0 0 0 4px rgba(255, 255, 255, .16); }
 .hero__lede { margin-top: 1.5rem; font-size: 1.12rem; color: var(--soft); max-width: 30rem; }
 .hero__actions { margin-top: 2.1rem; display: flex; flex-wrap: wrap; gap: .7rem; }
 .hero__hint {
@@ -235,10 +246,10 @@ h3 { font-family: var(--display); font-weight: 650; font-size: 1.25rem; line-hei
 .contact__photo {
   width: 11rem; aspect-ratio: 4 / 5; object-fit: cover; object-position: top;
   border-radius: var(--radius); border: 1px solid var(--glass-line);
-  filter: grayscale(1) contrast(1.05);
 }
+.contact { padding-bottom: clamp(5rem, 10vw, 8rem); }
 .contact h2 { max-width: 22ch; }
-.contact__lede { margin-top: 1rem; color: var(--muted); }
+.contact__lede { margin-top: 1rem; color: var(--soft); max-width: 52ch; }
 .contact__email {
   display: inline-block; margin-top: 1.2rem;
   font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 4.2vw, 2.8rem); letter-spacing: -0.02em;
@@ -249,7 +260,6 @@ h3 { font-family: var(--display); font-weight: 650; font-size: 1.25rem; line-hei
 .contact__links { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; color: var(--soft); }
 .contact__links a:hover { color: var(--fg); }
 
-.footer { padding: 1.5rem var(--gutter) 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; text-align: center; }
 
 /* ───────── Responsive ───────── */
 @media (max-width: 62rem) {

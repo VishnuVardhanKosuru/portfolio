@@ -14,11 +14,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=3">
-  <script type="module" src="js/main.js?v=3"></script>
+  <link rel="stylesheet" href="css/site.css?v=4">
+  <script type="module" src="js/main.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+
+  <div class="sky" id="sky" aria-hidden="true">
+    <canvas id="scene"></canvas>
+    <div class="sky__labels" id="labels"></div>
+  </div>
 
   <header class="nav">
     <a class="nav__name" href="#top">Vishnu Vardhan Kosuru</a>
@@ -36,10 +41,8 @@
 
     <!-- ───────────── Hero ───────────── -->
     <section class="hero" id="top">
-      <canvas id="scene" aria-hidden="true"></canvas>
-      <div class="hero__labels" id="labels" aria-hidden="true"></div>
-
       <div class="hero__copy">
+        <p class="hero__status"><span></span>Open to new opportunities</p>
         <h1>I build AI agents that hold up in production.</h1>
         <p class="hero__lede">
           I'm Vishnu, an AI Engineer at Tata Consultancy Services. I connect LLMs to tools, APIs and
@@ -313,8 +316,11 @@
       <div class="wrap contact__grid">
         <img class="contact__photo" src="assets/profile.jpg" width="378" height="496" alt="Portrait of Vishnu Vardhan Kosuru" loading="lazy">
         <div>
-          <h2>Have an agent to build, or one that needs to reach production?</h2>
-          <p class="contact__lede">Email is the fastest way to reach me.</p>
+          <h2>I'm looking for my next opportunity.</h2>
+          <p class="contact__lede">
+            If you have a role in agentic AI or forward-deployed engineering, or you know of one,
+            please ping me. Email is the fastest way to reach me.
+          </p>
           <a class="contact__email" href="mailto:vishnu4916@gmail.com">vishnu4916@gmail.com</a>
           <ul class="contact__links">
             <li><a href="https://www.linkedin.com/in/vishnuvardhan4916/">LinkedIn</a></li>
@@ -325,9 +331,5 @@
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <p>Vishnu Vardhan Kosuru, 2026. Built with plain HTML, CSS and Three.js, hosted on GitHub Pages.</p>
-  </footer>
 </body>
 </html>
