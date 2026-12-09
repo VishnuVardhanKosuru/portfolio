@@ -2,9 +2,9 @@
 // things an agent run touches; the trace panel drives which node is lit.
 import * as THREE from '../vendor/three.module.min.js';
 
-const SIGNAL = 0xffb224;
-const COOL = 0x8fd0ff;
-const EDGE = 0xa4b6ff;
+const SIGNAL = 0xd6ff4a;
+const COOL = 0xffffff;
+const EDGE = 0xe6e0ff;
 
 export const NODES = [
   { key: 'plan', label: 'Plan' },
@@ -51,7 +51,7 @@ export function createGraph({ stage, canvas, labelLayer, reducedMotion }) {
   // Outer shell: gives the cluster a readable volume as it turns.
   const shell = new THREE.LineSegments(
     new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(R, 1)),
-    new THREE.LineBasicMaterial({ color: EDGE, transparent: true, opacity: 0.09 })
+    new THREE.LineBasicMaterial({ color: EDGE, transparent: true, opacity: 0.16 })
   );
   rig.add(shell);
 
@@ -59,7 +59,7 @@ export function createGraph({ stage, canvas, labelLayer, reducedMotion }) {
   const core = new THREE.Group();
   core.add(new THREE.Mesh(
     new THREE.IcosahedronGeometry(0.5, 1),
-    new THREE.MeshBasicMaterial({ color: 0x16245c })
+    new THREE.MeshBasicMaterial({ color: 0x1e1350 })
   ));
   const coreWire = new THREE.LineSegments(
     new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(0.62, 1)),
@@ -96,7 +96,7 @@ export function createGraph({ stage, canvas, labelLayer, reducedMotion }) {
 
     const edge = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), pos]),
-      new THREE.LineBasicMaterial({ color: EDGE, transparent: true, opacity: 0.32 })
+      new THREE.LineBasicMaterial({ color: EDGE, transparent: true, opacity: 0.45 })
     );
     rig.add(edge);
 
@@ -112,7 +112,7 @@ export function createGraph({ stage, canvas, labelLayer, reducedMotion }) {
   nodes.forEach((n, i) => { ringPts.push(n.pos, nodes[(i + 1) % nodes.length].pos); });
   rig.add(new THREE.LineSegments(
     new THREE.BufferGeometry().setFromPoints(ringPts),
-    new THREE.LineBasicMaterial({ color: EDGE, transparent: true, opacity: 0.12 })
+    new THREE.LineBasicMaterial({ color: EDGE, transparent: true, opacity: 0.2 })
   ));
 
   // Distant points for depth.
@@ -233,7 +233,7 @@ export function createGraph({ stage, canvas, labelLayer, reducedMotion }) {
       n.halo.material.opacity = 0.3 + n.heat * 0.55;
       n.mesh.scale.setScalar(1 + n.heat * 0.7);
       n.edge.material.color.copy(cEdge).lerp(cSignal, n.heat);
-      n.edge.material.opacity = 0.32 + n.heat * 0.6;
+      n.edge.material.opacity = 0.45 + n.heat * 0.5;
 
       v.copy(n.pos).applyMatrix4(rig.matrixWorld);
       const depth = v.z; // camera looks down -z; larger z is nearer
