@@ -1,67 +1,32 @@
-# VVK. — Portfolio
+# Portfolio
 
-> Personal portfolio of **Vishnu Vardhan Kosuru** — Framework Engineer · Cloud · DevOps
+Personal site of Vishnu Vardhan Kosuru, AI Engineer.
 
-![Hero](assets/readme_hero.png)
+Live at https://vishnuvardhankosuru.github.io/portfolio/
 
----
+## How it's built
 
-## Tech Stack
+Plain HTML, CSS and JavaScript modules. There is no build step: GitHub Pages serves the `main` branch as it is.
 
-| Layer | Technology |
-|-------|-----------|
-| Structure | HTML5 (semantic) |
-| Styling | Vanilla CSS3 (custom properties, grid, flexbox) |
-| Logic | Vanilla JavaScript (ES6+) |
-| Server | Node.js built-in `http` module |
+| Path | What it holds |
+| :-- | :-- |
+| `index.html` | All page content |
+| `css/site.css` | Styles |
+| `js/main.js` | Plays the agent run in the hero |
+| `js/graph.js` | The Three.js agent graph |
+| `vendor/` | Three.js r187, vendored so the site has no runtime CDN dependency for scripts |
+| `assets/` | Photo, favicon and resume PDF |
 
-No frameworks. No build tools. No dependencies.
+## Run it locally
 
----
-
-## Animations & Visual Effects
-
-- **Particle canvas** — floating green dots on the hero background, drawn via `<canvas>` + `requestAnimationFrame`
-- **Typing effect** — cycling role titles with a blinking cursor
-- **Scroll reveal** — elements slide in from left/right as you scroll (`IntersectionObserver`)
-- **Neon glow hover** — cards lift with a neon green `box-shadow` on hover
-- **Spinning avatar ring** — CSS `@keyframes` rotating gradient ring around the profile photo
-- **Glassmorphism cards** — `backdrop-filter: blur` + semi-transparent backgrounds
-- **Animated gradient border** — hero section border pulses with a neon green glow
-
----
-
-## Project Structure
-
-```
-portfolio/
-├── index.html          # Single-page portfolio
-├── styles/
-│   └── main.css        # All styles & animations
-├── scripts/
-│   ├── main.js         # Canvas, typing, scroll animations
-│   ├── serve.js        # Dev server
-│   └── build.js        # Static build script
-├── assets/
-│   └── profile.jpg     # Profile photo
-├── package.json
-└── Makefile
-```
-
----
-
-## Run Locally
+ES modules need a web server, so opening `index.html` from disk won't load the 3D graph.
 
 ```bash
-npm run dev       # starts at http://localhost:3000
+python3 -m http.server 4173
 ```
 
----
+Then open http://localhost:4173.
 
-## About
+## Updating content
 
-![About](assets/readme_about.png)
-
----
-
-*Designed & Built by **Vishnu Vardhan Kosuru** using **Antigravity** · 2026*
+Edit `index.html`. The steps of the hero's agent run are the `<li>` items inside `.trace__steps`; each one names the graph node it lights in `data-node`.
